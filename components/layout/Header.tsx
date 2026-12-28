@@ -74,8 +74,8 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Desktop nav — lg+: between 768-1024px the five items + CTA get crushed, so tablets use the menu */}
-        <nav className="hidden lg:flex items-center gap-10">
+        {/* Desktop nav — xl+: the logo, five items, phone and CTA need ~1,200px; anything narrower uses the menu */}
+        <nav className="hidden xl:flex items-center gap-10">
           {nav.map((item) => {
             const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
             return (
@@ -98,13 +98,13 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right cluster: Call (always visible), Get in Touch (lg+), hamburger (sub-lg) */}
+        {/* Right cluster: Call (always visible), Get in Touch (xl+), hamburger (sub-xl) */}
         <div className="flex items-center gap-3 lg:gap-4">
           {/* Click-to-call — visible at every breakpoint. Icon-only on mobile, icon + number on desktop. */}
           <a
             href="tel:7709453241"
             aria-label="Call our office at 770-945-3241"
-            className="group inline-flex items-center gap-2.5 transition-all duration-300 border px-3 lg:px-4 py-2.5 text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-[color:var(--color-gold)] hover:text-black"
+            className="group inline-flex items-center gap-2.5 transition-all duration-300 border px-3 lg:px-4 py-2.5 text-[11px] tracking-[0.2em] uppercase font-medium whitespace-nowrap hover:bg-[color:var(--color-gold)] hover:text-black"
             style={{ borderColor: "var(--color-gold)", color: "var(--color-gold)" }}
           >
             <svg
@@ -127,7 +127,7 @@ export default function Header() {
           {/* CTA — desktop only */}
           <Link
             href="/contact"
-            className="gold-sheen hidden lg:inline-flex items-center gap-2 px-6 py-2.5 text-[11px] tracking-[0.2em] uppercase font-medium transition-all duration-300 hover:gap-4"
+            className="gold-sheen hidden xl:inline-flex whitespace-nowrap items-center gap-2 px-6 py-2.5 text-[11px] tracking-[0.2em] uppercase font-medium transition-all duration-300 hover:gap-4"
             style={{ background: "var(--color-gold)", color: "#000" }}
           >
             Get in Touch <span>→</span>
@@ -135,7 +135,7 @@ export default function Header() {
 
           {/* Mobile + tablet hamburger */}
           <button
-            className="lg:hidden flex flex-col gap-1.5 p-2"
+            className="xl:hidden flex flex-col gap-1.5 p-2"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -151,7 +151,7 @@ export default function Header() {
     {/* Mobile menu — rendered as a sibling so it can fix to the viewport
         (the header has backdrop-filter, which would otherwise contain it). */}
     <div
-      className="lg:hidden fixed left-0 right-0 z-40 overflow-hidden transition-opacity duration-300"
+      className="xl:hidden fixed left-0 right-0 z-40 overflow-hidden transition-opacity duration-300"
       style={{
         top: "73px",
         bottom: 0,

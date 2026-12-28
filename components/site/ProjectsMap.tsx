@@ -82,13 +82,11 @@ export default function ProjectsMap({ projects, selectedSlug, onSelect }: Props)
         .setLngLat(project.coordinates)
         .addTo(map);
 
-      // Staggered drop-in.
-      el.style.opacity = "0";
-      el.style.transform = "translateY(-12px) scale(0.4)";
-      window.setTimeout(() => {
-        el.style.opacity = "1";
-        el.style.transform = "translateY(0) scale(1)";
-      }, 80 + (index % 24) * 35);
+      // Staggered drop-in. Animate the dot via a class, never el.style: Mapbox
+      // positions the pin with el's own transform, and overwriting it strands
+      // the pin in the map's top-left corner until the map is next moved.
+      el.classList.add("is-entering");
+      window.setTimeout(() => el.classList.remove("is-entering"), 80 + (index % 24) * 35);
 
       markersRef.current.set(project.slug, { marker, el });
     });
